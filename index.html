@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quora Answer Generator - Shopee Affiliate</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:#fff;padding:20px}
+textarea,input,select{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:none}
+button{padding:12px 20px;background:#22c55e;border:none;border-radius:8px;color:#000;font-weight:bold;cursor:pointer}
+.output{background:#111827;padding:15px;margin-top:20px;border-radius:10px;white-space:pre-line}
+</style>
+</head>
+<body>
+
+<h2>🔥 Quora Answer Generator (Shopee Affiliate)</h2>
+
+<label>Nama Produk</label>
+<input id="product" placeholder="Contoh: Headset Gaming XYZ">
+
+<label>Target Masalah</label>
+<input id="problem" placeholder="Contoh: headset murah tapi bagus">
+
+<label>Benefit Produk (pisahkan koma)</label>
+<input id="benefits" placeholder="Suara jernih, Bass kuat, Murah">
+
+<label>Link Shopee Affiliate</label>
+<input id="link" placeholder="https://shopee.co.id/...">
+
+<label>Jumlah Generate</label>
+<input id="count" type="number" value="5">
+
+<button onclick="generate()">Generate Jawaban</button>
+
+<div id="result" class="output"></div>
+
+<script>
+function spin(arr){return arr[Math.floor(Math.random()*arr.length)]}
+
+function generate(){
+let product=document.getElementById('product').value
+let problem=document.getElementById('problem').value
+let benefits=document.getElementById('benefits').value.split(',')
+let link=document.getElementById('link').value
+let count=parseInt(document.getElementById('count').value)
+
+let hooks=[
+"Saya sempat ngalamin hal yang sama",
+"Jujur ini masalah yang cukup umum",
+"Banyak orang juga bingung soal ini",
+"Saya dulu juga cari-cari solusi ini"
+]
+
+let insights=[
+"Ternyata yang penting bukan cuma harga",
+"Kebanyakan orang salah fokus",
+"Yang penting itu kualitas dan kenyamanan",
+"Masalahnya sering di detail kecil"
+]
+
+let ctas=[
+"Worth dicoba kalau kamu lagi cari solusi praktis.",
+"Bisa jadi salah satu opsi terbaik.",
+"Lumayan membantu tanpa ribet.",
+"Menurut saya ini cukup recommended."
+]
+
+let result=""
+
+for(let i=0;i<count;i++){
+let text=`${spin(hooks)} buat ${problem}.\n\n`
+text+=`${spin(insights)}.\n\n`
+text+=`Saya sempat coba ${product} dan cukup oke karena:\n`
+
+benefits.forEach(b=>{
+text+=`- ${b.trim()}\n`
+})
+
+text+=`\nPengalaman saya, hasilnya cukup terasa dibanding sebelumnya.\n\n`
+text+=`${spin(ctas)}\n`
+text+=`${link}\n\n----------------------\n\n`
+
+result+=text
+}
+
+document.getElementById('result').innerText=result
+}
+</script>
+
+</body>
+</html>
